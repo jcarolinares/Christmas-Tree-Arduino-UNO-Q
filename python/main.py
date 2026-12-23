@@ -19,7 +19,7 @@ logger = Logger("christmas-tree")
 ui = WebUI()
 
 POSITIONS = len(anim.SLOTS)  # 15 matrices: 1 is at the bottom, 15 the top
-DEFAULT_ADDRESS = 0x39  # every new Modulino LED Matrix leaves the factory with this one
+DEFAULT_ADDRESS = 0x39  # Modulino Matrix by default has this address
 MATRIX, BUZZER, BUTTONS = 0x72, 0x3C, 0x7C  # pinstrap byte of each Modulino type
 KINDS = (MATRIX, BUZZER, BUTTONS)
 KEYWORD = "hey_arduino"
