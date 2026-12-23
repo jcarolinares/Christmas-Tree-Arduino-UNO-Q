@@ -1,0 +1,8 @@
+name: Interactive Christmas Tree
+description: A Christmas tree made of 15 Modulino LED Matrix with animations, buzzer carols, buttons and a "Hey Arduino" voice trigger.
+ports: []
+bricks:
+- arduino:web_ui: {}
+- arduino:keyword_spotting:
+    model: keyword-spotting-hey-arduino
+icon: 🎄

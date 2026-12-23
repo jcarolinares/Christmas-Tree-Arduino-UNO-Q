@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Christmas Tree</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Interactive Christmas Tree</h1>
+    <p id="status" role="status">Connecting…</p>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="The tree">
+      <div class="tree-wrap">
+        <svg class="branches" viewBox="0 0 600 640" aria-hidden="true">
+          <rect class="trunk" x="262" y="560" width="76" height="70" rx="6"/>
+          <path class="layer" d="M300 10 L420 160 L370 160 L480 270 L425 270 L540 385 L480 385 L598 575 L2 575 L120 385 L60 385 L175 270 L120 270 L230 160 L180 160 Z"/>
+        </svg>
+        <div id="star" aria-hidden="true">★</div>
+        <div id="tree"></div>
+      </div>
+      <p id="now" class="now"></p>
+      <div class="main-buttons">
+        <button id="lights" class="big">Lights off</button>
+        <button id="surprise" class="big primary">Surprise me</button>
+        <label class="switch"><input type="checkbox" id="auto"> Change by itself every
+          <input type="number" id="auto-sec" min="5" max="600" step="5"> s</label>
+      </div>
+      <label class="slider">Speed <input type="range" id="speed" min="25" max="200" step="5"><output id="speed-val"></output></label>
+    </section>
+
+    <section class="panel">
+      <nav role="tablist">
+        <button role="tab" data-tab="animations" aria-selected="true">Animations</button>
+        <button role="tab" data-tab="songs" aria-selected="false">Songs</button>
+        <button role="tab" data-tab="voice" aria-selected="false">Voice</button>
+        <button role="tab" data-tab="setup" aria-selected="false">Set up</button>
+      </nav>
+
+      <div id="tab-animations" class="tab">
+        <div id="target" class="target"></div>
+        <h2>Whole tree</h2>
+        <div id="scenes" class="chips"></div>
+        <h2>One matrix each</h2>
+        <div id="tiles" class="tiles"></div>
+        <form id="greeting-form" class="row">
+          <label for="greeting">Scrolling message</label>
+          <input id="greeting" maxlength="60" autocomplete="off">
+          <button>Save message</button>
+        </form>
+      </div>
+
+      <div id="tab-songs" class="tab" hidden>
+        <p id="buzzer-note" class="note"></p>
+        <ul id="songs" class="songs"></ul>
+        <h2>Add a song</h2>
+        <p class="note">Paste a ringtone in RTTTL format. It looks like <code>Name:d=4,o=5,b=100:c,e,2g</code>.</p>
+        <form id="import-form" class="import">
+          <label class="field">Name <input id="import-name" maxlength="40" autocomplete="off" placeholder="El burrito sabanero"></label>
+          <label class="field">Ringtone text <textarea id="import-text" rows="4" required spellcheck="false"></textarea></label>
+          <button>Add song</button>
+        </form>
+      </div>
+
+      <div id="tab-voice" class="tab" hidden>
+        <p>Say <strong>“Hey Arduino!”</strong> near the USB microphone.</p>
+        <label class="switch"><input type="checkbox" id="listening"> Listen for “Hey Arduino!”</label>
+        <label class="field">When it hears you
+          <select id="voice-action">
+            <option value="surprise">Play a song and light up the tree</option>
+            <option value="next">Next animation</option>
+            <option value="song">Play the next song, or stop it</option>
+            <option value="lights">Lights on or off</option>
+          </select>
+        </label>
+        <div id="voice-surprise">
+          <label class="field">Song <select id="voice-song"></select></label>
+          <label class="field">Animation
+            <select id="voice-santa">
+              <option value="1">Santa's ride, then a different one on each matrix</option>
+              <option value="0">A different one on each matrix</option>
+            </select>
+          </label>
+        </div>
+        <label class="slider">Minimum confidence <input type="range" id="confidence" min="50" max="99"><output id="confidence-val"></output></label>
+        <p class="note">Lower it if the tree doesn't react, raise it if it reacts on its own.</p>
+        <p id="heard" class="note"></p>
+        <button id="voice-test">Test the action</button>
+        <h2>Buttons on the tree</h2>
+        <table>
+          <tr><th></th><th>Press</th><th>Hold</th></tr>
+          <tr><th>A</th><td>Next animation</td><td>Change by itself on or off</td></tr>
+          <tr><th>B</th><td>Play or stop the song</td><td>Next song</td></tr>
+          <tr><th>C</th><td>Lights on or off</td><td>Santa's ride with a song</td></tr>
+        </table>
+      </div>
+
+      <div id="tab-setup" class="tab" hidden>
+        <h2>Your tree</h2>
+        <label class="field">Where is matrix number 1?
+          <select id="first-side">
+            <option value="left">At the bottom left</option>
+            <option value="right">At the bottom right</option>
+          </select>
+        </label>
+        <p class="note">Santa, the donkey and the kings travel from number 1 to number 15 and look that way.</p>
+        <h2>Give each matrix its number</h2>
+        <div id="guide" class="guide" aria-live="polite"></div>
+        <details id="by-hand">
+          <summary>Advanced: addresses</summary>
+          <div class="row">
+            <button id="rescan">Scan again</button>
+            <label class="switch"><input type="checkbox" id="numbers"> Show numbers on the tree</label>
+          </div>
+          <div id="devices"></div>
+          <p class="note">Numbers 1 to 15 use the addresses 0x51 to 0x5F.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <div id="toast" role="alert" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

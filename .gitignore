@@ -1,0 +1,5 @@
+# ignore app cache folder
+.cache/
+# settings saved by the app on the board
+data/
+__pycache__/
