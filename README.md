@@ -69,3 +69,9 @@ In the Voice tab you choose what it does, which song it plays (or a random one) 
 - `python/songs.py`: the carols, as text. More songs can be pasted on the web page as RTTTL ringtones; they are kept in `data/my_songs.json`.
 - `python/main.py`: drawing loop, set-up, web API, voice and buttons.
 - `sketch/sketch.ino`: sends frames to the matrices, plays notes, reads buttons, changes addresses.
+
+## License
+
+[Creative Commons Attribution-ShareAlike 4.0 International](LICENSE) (CC BY-SA 4.0), by
+[jcarolinares](https://github.com/jcarolinares). You can use, change and share this project, also
+commercially, if you give credit and share your changes under the same license.
