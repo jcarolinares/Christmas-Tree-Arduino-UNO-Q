@@ -72,6 +72,8 @@ In the Voice tab you choose what it does, which song it plays (or a random one) 
 
 ## License
 
-[Creative Commons Attribution-ShareAlike 4.0 International](LICENSE) (CC BY-SA 4.0), by
-[jcarolinares](https://github.com/jcarolinares). You can use, change and share this project, also
-commercially, if you give credit and share your changes under the same license.
+Created by Julián Caro Linares for Arduino/Qualcomm.
+
+Licensed under [Creative Commons Attribution-ShareAlike 4.0 International](LICENSE) (CC BY-SA 4.0).
+You can use, change and share this project, also commercially, if you give credit and share your
+changes under the same license.
